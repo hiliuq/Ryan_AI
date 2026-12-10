@@ -60,7 +60,7 @@ export const LoginPage: React.FC<Props> = ({ onSuccess }) => {
                 RYAN_AI
               </h1>
               <p className="font-mono text-[11px] uppercase tracking-widest text-phantom-muted">
-                QWEN3-VL-8B // ACCESS PORTAL
+                QWEN2.5-VL-3B // ACCESS PORTAL
               </p>
             </div>
           </div>

@@ -27,7 +27,7 @@ def test_worker_auth_rejection_and_heartbeat(client: TestClient):
                 "type": "hello",
                 "worker_id": "kaggle-t4x2-check",
                 "status": "LOADING",
-                "model": "qwen3-vl-8b",
+                "model": "qwen2.5-vl-3b",
                 "gpu_count": 2,
             }
         )

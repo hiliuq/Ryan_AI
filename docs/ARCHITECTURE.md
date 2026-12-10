@@ -9,7 +9,7 @@ End Users (Web Client / OpenAI SDK)
 Render Web Service (FastAPI + React Static Build + PostgreSQL)
         ▲ Outbound WSS (/internal/worker/connect + X-Worker-Token)
         │ Heartbeat (15s) / Job Dispatch / Token Stream / Cancellation
-Kaggle Notebook Worker (NVIDIA Tesla T4 x2 — Qwen/Qwen3-VL-8B-Instruct)
+Kaggle Notebook Worker (NVIDIA Tesla T4 x2 — Qwen/Qwen2.5-VL-3B-Instruct)
 ```
 
 ## Các thành phần chính
@@ -25,5 +25,5 @@ Kaggle Notebook Worker (NVIDIA Tesla T4 x2 — Qwen/Qwen3-VL-8B-Instruct)
    - Khi Worker mất kết nối hoặc quá hạn heartbeat (45s), lập tức đánh dấu `OFFLINE`, ngắt job đang chạy với trạng thái `INTERRUPTED` và trả lỗi có cấu trúc `worker_offline` (không bao giờ trả câu trả lời giả).
 4. **Kaggle GPU Worker (`kaggle/worker/ryan_worker.py`)**:
    - Kiểm tra phần cứng thực tế (`nvidia-smi`, `torch.cuda.device_count()`).
-   - Tải `Qwen/Qwen3-VL-8B-Instruct` một lần với `device_map="auto"` trên 2 GPU T4 (`float16`, fallback `4-bit nf4` nếu OOM).
+   - Tải `Qwen/Qwen2.5-VL-3B-Instruct` một lần với `device_map="auto"` trên 2 GPU T4 (`float16`, fallback `4-bit nf4` nếu OOM).
    - Chạy self-test văn bản + hình ảnh trước khi chuyển sang trạng thái `READY`.

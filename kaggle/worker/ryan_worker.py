@@ -1,5 +1,5 @@
 """
-Ryan_AI — Kaggle GPU Worker for Qwen/Qwen3-VL-8B-Instruct (NVIDIA Tesla T4 x2)
+Ryan_AI — Kaggle GPU Worker for Qwen/Qwen2.5-VL-3B-Instruct (NVIDIA Tesla T4 x2)
 
 Outbound-only WebSocket worker:
   Kaggle Notebook  --[WSS + X-Worker-Token]-->  Render Backend (/internal/worker/connect)
@@ -40,7 +40,7 @@ def _ensure_dependencies() -> None:
 
     try:
         import transformers  # noqa: F401
-        from transformers import Qwen3VLForConditionalGeneration  # noqa: F401
+        from transformers import Qwen2_5_VLForConditionalGeneration  # noqa: F401
     except Exception:
         missing.append("transformers>=4.57.0")
 
@@ -60,14 +60,14 @@ from PIL import Image
 from qwen_vl_utils import process_vision_info
 from transformers import (
     AutoProcessor,
-    Qwen3VLForConditionalGeneration,
+    Qwen2_5_VLForConditionalGeneration,
     StoppingCriteria,
     StoppingCriteriaList,
     TextIteratorStreamer,
 )
 
-MODEL_ID = os.getenv("MODEL_HF_ID", "Qwen/Qwen3-VL-8B-Instruct")
-PUBLIC_MODEL_ALIAS = "qwen3-vl-8b"
+MODEL_ID = os.getenv("MODEL_HF_ID", "Qwen/Qwen2.5-VL-3B-Instruct")
+PUBLIC_MODEL_ALIAS = "qwen2.5-vl-3b"
 MAX_MODEL_LEN = int(os.getenv("MAX_MODEL_LEN", "8192"))
 DEFAULT_MAX_NEW_TOKENS = int(os.getenv("MAX_NEW_TOKENS", "2048"))
 HEARTBEAT_INTERVAL = 15
@@ -132,9 +132,9 @@ class CancelStoppingCriteria(StoppingCriteria):
         return self.cancel_event.is_set()
 
 
-class Qwen3VLRuntime:
+class Qwen25VLRuntime:
     def __init__(self) -> None:
-        self.model: Optional[Qwen3VLForConditionalGeneration] = None
+        self.model: Optional[Qwen2_5_VLForConditionalGeneration] = None
         self.processor: Optional[AutoProcessor] = None
         self.quantization_mode = "fp16"
         self.inference_lock = threading.Lock()
@@ -156,7 +156,7 @@ class Qwen3VLRuntime:
         # T4 (sm_75) requires FP16 (never force BF16 on T4)
         try:
             print(f"[MODEL] Loading {MODEL_ID} in float16 across {gpu_count} GPU(s)...")
-            self.model = Qwen3VLForConditionalGeneration.from_pretrained(
+            self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
                 MODEL_ID,
                 torch_dtype=torch.float16,
                 device_map="auto",
@@ -174,7 +174,7 @@ class Qwen3VLRuntime:
                 bnb_4bit_compute_dtype=torch.float16,
                 bnb_4bit_quant_type="nf4",
             )
-            self.model = Qwen3VLForConditionalGeneration.from_pretrained(
+            self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
                 MODEL_ID,
                 quantization_config=bnb_cfg,
                 device_map="auto",
@@ -332,7 +332,7 @@ class Qwen3VLRuntime:
             latency_ms = int((time.monotonic() - t0) * 1000)
 
             note = (
-                "Input tokens measured from Qwen3-VL processor (includes vision patch tokens)."
+                "Input tokens measured from Qwen2.5-VL processor (includes vision patch tokens)."
                 if image_count > 0
                 else None
             )
@@ -369,7 +369,7 @@ async def run_worker() -> None:
         )
 
     hw_info = inspect_hardware()
-    runtime = Qwen3VLRuntime()
+    runtime = Qwen25VLRuntime()
     started_at = time.monotonic()
 
     ws_url = build_ws_url(render_base)

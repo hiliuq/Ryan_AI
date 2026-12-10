@@ -62,7 +62,7 @@ export const PlatformLayout: React.FC<Props> = ({
                 RYAN_AI
               </div>
               <div className="font-mono text-[10px] tracking-widest text-phantom-muted">
-                QWEN3-VL-8B // KAGGLE T4x2
+                QWEN2.5-VL-3B // KAGGLE T4x2
               </div>
             </div>
           </div>

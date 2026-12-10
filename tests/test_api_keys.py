@@ -51,7 +51,7 @@ def test_api_key_generation_masking_rotation_revocation(client: TestClient):
         "/v1/models", headers={"Authorization": f"Bearer {new_plaintext}"}
     )
     assert ok_models.status_code == 200
-    assert ok_models.json()["data"][0]["id"] == "qwen3-vl-8b"
+    assert ok_models.json()["data"][0]["id"] == "qwen2.5-vl-3b"
 
     # Revoke key immediately blocks usage
     rev_res = client.post(f"/api/keys/{key_id}/revoke", headers=headers)

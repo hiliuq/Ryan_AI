@@ -9,12 +9,12 @@
 
 ### 1. `GET /v1/models`
 
-Trả về danh sách model đang hỗ trợ (`qwen3-vl-8b`).
+Trả về danh sách model đang hỗ trợ (`qwen2.5-vl-3b`).
 
 ### 2. `POST /v1/chat/completions`
 
 Hỗ trợ:
-- `model`: `"qwen3-vl-8b"`
+- `model`: `"qwen2.5-vl-3b"`
 - `messages`: `system`, `user`, `assistant`, hỗ trợ văn bản và ảnh (`image_url` dạng `https://...` công khai hoặc `data:image/...;base64,...`)
 - `temperature` (0.0 – 2.0), `top_p` (0.0 – 1.0), `max_tokens` (1 – 8192)
 - `stream`: `true` (SSE) hoặc `false`
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 
 resp = client.chat.completions.create(
-    model="qwen3-vl-8b",
+    model="qwen2.5-vl-3b",
     messages=[{"role": "user", "content": "Xin chào Ryan_AI"}],
     stream=True,
 )

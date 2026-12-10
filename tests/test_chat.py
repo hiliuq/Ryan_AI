@@ -38,7 +38,7 @@ def test_worker_offline_and_ssrf_and_unsupported_model(client: TestClient):
         "/v1/chat/completions",
         headers=auth,
         json={
-            "model": "qwen3-vl-8b",
+            "model": "qwen2.5-vl-3b",
             "messages": [
                 {
                     "role": "user",
@@ -60,7 +60,7 @@ def test_worker_offline_and_ssrf_and_unsupported_model(client: TestClient):
         "/v1/chat/completions",
         headers=auth,
         json={
-            "model": "qwen3-vl-8b",
+            "model": "qwen2.5-vl-3b",
             "messages": [{"role": "user", "content": "Xin chào"}],
         },
     )
@@ -81,7 +81,7 @@ def test_end_to_end_streaming_and_non_streaming_via_worker_ws(client: TestClient
                 "type": "hello",
                 "worker_id": "test-t4x2-worker",
                 "status": "READY",
-                "model": "qwen3-vl-8b",
+                "model": "qwen2.5-vl-3b",
                 "gpu_count": 2,
             }
         )
@@ -116,7 +116,7 @@ def test_end_to_end_streaming_and_non_streaming_via_worker_ws(client: TestClient
             "/v1/chat/completions",
             headers=auth,
             json={
-                "model": "qwen3-vl-8b",
+                "model": "qwen2.5-vl-3b",
                 "messages": [{"role": "user", "content": "Hello"}],
                 "stream": False,
             },
@@ -132,7 +132,7 @@ def test_end_to_end_streaming_and_non_streaming_via_worker_ws(client: TestClient
             "/v1/chat/completions",
             headers=auth,
             json={
-                "model": "qwen3-vl-8b",
+                "model": "qwen2.5-vl-3b",
                 "messages": [{"role": "user", "content": "Stream test"}],
                 "stream": True,
             },

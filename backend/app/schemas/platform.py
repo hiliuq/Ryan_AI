@@ -31,7 +31,7 @@ class ApiKeyUpdateRequest(BaseModel):
 
 class ConversationCreateRequest(BaseModel):
     title: Optional[str] = Field(default="Phiên trò chuyện mới", max_length=200)
-    model_id: str = Field(default="qwen3-vl-8b", max_length=64)
+    model_id: str = Field(default="qwen2.5-vl-3b", max_length=64)
 
 
 class ConversationRenameRequest(BaseModel):
@@ -41,7 +41,7 @@ class ConversationRenameRequest(BaseModel):
 class WebChatSendRequest(BaseModel):
     conversation_id: str
     content: Union[str, List[dict[str, Any]]]
-    model: str = "qwen3-vl-8b"
+    model: str = "qwen2.5-vl-3b"
     temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     top_p: float = Field(default=0.8, gt=0.0, le=1.0)
     max_tokens: int = Field(default=2048, ge=1, le=8192)

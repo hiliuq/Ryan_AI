@@ -46,7 +46,7 @@ async def list_models(
     return ModelListResponse(
         data=[
             ModelCard(
-                id="qwen3-vl-8b",
+                id="qwen2.5-vl-3b",
                 owned_by="Ryan_AI",
                 capabilities={"vision": True, "streaming": True, "max_context": 8192},
             )

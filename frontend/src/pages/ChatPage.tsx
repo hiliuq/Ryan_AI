@@ -86,7 +86,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
         method: "POST",
         body: JSON.stringify({
           title: lang === "vi" ? "Phiên trò chuyện mới" : "New Chat",
-          model_id: "qwen3-vl-8b",
+          model_id: "qwen2.5-vl-3b",
         }),
       }
     );
@@ -135,7 +135,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
           method: "POST",
           body: JSON.stringify({
             title: inputText.trim().slice(0, 50) || "Phiên trò chuyện mới",
-            model_id: "qwen3-vl-8b",
+            model_id: "qwen2.5-vl-3b",
           }),
         }
       );
@@ -172,7 +172,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
             id: tempAssistantId,
             role: "assistant",
             content: "",
-            model_id: "qwen3-vl-8b",
+            model_id: "qwen2.5-vl-3b",
             input_tokens: 0,
             output_tokens: 0,
             status: "streaming",
@@ -185,7 +185,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
         id: `temp-user-${Date.now()}`,
         role: "user",
         content: payloadContent,
-        model_id: "qwen3-vl-8b",
+        model_id: "qwen2.5-vl-3b",
         input_tokens: 0,
         output_tokens: 0,
         status: "completed",
@@ -195,7 +195,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
         id: tempAssistantId,
         role: "assistant",
         content: "",
-        model_id: "qwen3-vl-8b",
+        model_id: "qwen2.5-vl-3b",
         input_tokens: 0,
         output_tokens: 0,
         status: "streaming",
@@ -215,7 +215,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
         {
           conversation_id: convId,
           content: regenerate ? "" : payloadContent,
-          model: "qwen3-vl-8b",
+          model: "qwen2.5-vl-3b",
           temperature: 0.7,
           top_p: 0.8,
           max_tokens: 2048,
@@ -384,7 +384,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
               )}
             </button>
             <span className="font-mono text-xs text-zinc-300">
-              MODEL: <strong className="text-white">qwen3-vl-8b</strong>
+              MODEL: <strong className="text-white">qwen2.5-vl-3b</strong>
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -403,7 +403,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
             <span>
               {clusterStatus === "LOADING"
-                ? "Model Qwen3-VL-8B đang được khởi động trên Kaggle GPU..."
+                ? "Model Qwen2.5-VL-3B đang được khởi động trên Kaggle GPU..."
                 : clusterStatus === "QUOTA_EXHAUSTED"
                   ? "Kaggle GPU đã hết quota phiên hiện tại."
                   : t(lang, "noWorkerWarning")}
@@ -426,7 +426,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
             {messages.length === 0 && (
               <div className="border border-phantom-border bg-phantom-surface/60 p-8 text-center phantom-chamfer">
                 <p className="font-display text-base font-medium text-white">
-                  RYAN_AI // QWEN3-VL-8B-INSTRUCT
+                  RYAN_AI // QWEN2.5-VL-3B-INSTRUCT
                 </p>
                 <p className="mt-2 font-mono text-xs text-phantom-muted">
                   Suy luận trực tiếp trên Kaggle NVIDIA Tesla T4 x2. Hỗ trợ văn bản, code, phân tích ảnh và OCR.
@@ -448,7 +448,7 @@ export const ChatPage: React.FC<Props> = ({ lang, clusterStatus }) => {
                   }`}
                 >
                   <div className="mb-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-phantom-muted">
-                    <span>{isUser ? "USER" : "QWEN3-VL-8B"}</span>
+                    <span>{isUser ? "USER" : "QWEN2.5-VL-3B"}</span>
                     <div className="flex items-center gap-3">
                       {!isUser && m.output_tokens > 0 && (
                         <span>

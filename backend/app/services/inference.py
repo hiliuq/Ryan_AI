@@ -15,18 +15,18 @@ from app.database import get_session_factory
 from app.models import Job, SystemSetting, UsageLog, User, utcnow
 from app.services.worker_manager import worker_manager
 
-SUPPORTED_MODELS = {"qwen3-vl-8b", "Qwen/Qwen3-VL-8B-Instruct"}
+SUPPORTED_MODELS = {"qwen2.5-vl-3b", "Qwen/Qwen2.5-VL-3B-Instruct"}
 
 
 def normalize_model_id(model: str) -> str:
     m = (model or "").strip()
-    if m in {"qwen3-vl-8b", "Qwen/Qwen3-VL-8B-Instruct"}:
-        return "qwen3-vl-8b"
+    if m in {"qwen2.5-vl-3b", "Qwen/Qwen2.5-VL-3B-Instruct"}:
+        return "qwen2.5-vl-3b"
     raise HTTPException(
         status_code=status.HTTP_400_BAD_REQUEST,
         detail={
             "code": "unsupported_model",
-            "message": f"Model '{model}' không được hỗ trợ. Chỉ hỗ trợ: qwen3-vl-8b.",
+            "message": f"Model '{model}' không được hỗ trợ. Chỉ hỗ trợ: qwen2.5-vl-3b.",
         },
     )
 
@@ -136,7 +136,7 @@ async def acquire_ready_worker_or_raise():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail={
                 "code": "model_loading",
-                "message": "Model Qwen3-VL-8B đang được tải trên Kaggle GPU. Vui lòng chờ giây lát.",
+                "message": "Model Qwen2.5-VL-3B đang được tải trên Kaggle GPU. Vui lòng chờ giây lát.",
             },
         )
     if state == "QUOTA_EXHAUSTED":

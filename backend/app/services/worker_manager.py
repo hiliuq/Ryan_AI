@@ -27,7 +27,7 @@ class LiveWorker:
     worker_id: str
     websocket: WebSocket
     status: str = "CONNECTING"
-    model_id: str = "qwen3-vl-8b"
+    model_id: str = "qwen2.5-vl-3b"
     gpu_count: int = 0
     active_jobs: int = 0
     max_concurrent_jobs: int = 1
@@ -58,7 +58,7 @@ class WorkerManager:
             status = "LOADING"
         gpu_info = hello.get("gpu_info") or {}
         gpu_count = int(hello.get("gpu_count") or gpu_info.get("count") or 0)
-        model_id = str(hello.get("model") or hello.get("model_id") or "qwen3-vl-8b")
+        model_id = str(hello.get("model") or hello.get("model_id") or "qwen2.5-vl-3b")
         max_conc = max(1, int(hello.get("max_concurrent_jobs") or 1))
         capabilities = hello.get("capabilities") or {"vision": True, "streaming": True}
         runtime_version = str(hello.get("runtime_version") or "unknown")

@@ -43,8 +43,8 @@ class Settings(BaseSettings):
     ADMIN_PASSWORD: str = ""
     BOOTSTRAP_ADMIN_ACCESS_KEY_HASH: str = ""
 
-    MODEL_DEFAULT_ID: str = "qwen3-vl-8b"
-    MODEL_HF_ID: str = "Qwen/Qwen3-VL-8B-Instruct"
+    MODEL_DEFAULT_ID: str = "qwen2.5-vl-3b"
+    MODEL_HF_ID: str = "Qwen/Qwen2.5-VL-3B-Instruct"
 
     SESSION_TTL_SECONDS: int = 86400 * 7
     WORKER_HEARTBEAT_TIMEOUT_SECONDS: int = 45

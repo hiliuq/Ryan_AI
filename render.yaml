@@ -29,7 +29,7 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: MODEL_DEFAULT_ID
-        value: qwen3-vl-8b
+        value: qwen2.5-vl-3b
 
 databases:
   - name: ryan-ai-db

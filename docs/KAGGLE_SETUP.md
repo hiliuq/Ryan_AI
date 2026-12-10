@@ -15,14 +15,14 @@ Trong Kaggle Notebook -> **Add-ons** -> **Secrets**, tạo các biến bí mật
 ## 2. Cấu hình Notebook
 
 - **Accelerator**: `GPU T4 x2` (`NvidiaTeslaT4`)
-- **Internet**: `On` (cần thiết để tải `Qwen/Qwen3-VL-8B-Instruct` từ Hugging Face và kết nối WSS ra Render)
+- **Internet**: `On` (cần thiết để tải `Qwen/Qwen2.5-VL-3B-Instruct` từ Hugging Face và kết nối WSS ra Render)
 
 ## 3. Đẩy và chạy Worker qua Kaggle CLI
 
 ```bash
 kaggle kernels push -p kaggle/worker --accelerator NvidiaTeslaT4
-kaggle kernels status devryan12/ryan-ai-qwen3-vl-worker
-kaggle kernels logs devryan12/ryan-ai-qwen3-vl-worker
+kaggle kernels status devryan12/ryan-ai-qwen3-vl-8b-worker
+kaggle kernels logs devryan12/ryan-ai-qwen3-vl-8b-worker
 ```
 
 ## 4. Khởi động lại khi hết phiên (12h) hoặc hết Quota
