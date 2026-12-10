@@ -357,7 +357,9 @@ def build_ws_url(base_url: str) -> str:
 
 
 async def run_worker() -> None:
-    render_base = _get_secret("RYAN_RENDER_BASE_URL")
+    render_base = _get_secret(
+        "RYAN_RENDER_BASE_URL", "https://ryan-ai-v6q3.onrender.com"
+    )
     worker_token = _get_secret("RYAN_WORKER_TOKEN")
     worker_id = _get_secret("RYAN_WORKER_ID", "kaggle-t4x2-01")
 

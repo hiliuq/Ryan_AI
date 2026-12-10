@@ -6,7 +6,7 @@ Trong Kaggle Notebook -> **Add-ons** -> **Secrets**, tạo các biến bí mật
 
 | Secret Name | Giá trị | Ghi chú |
 |---|---|---|
-| `RYAN_RENDER_BASE_URL` | `https://<your-render-domain>.onrender.com` | URL thực tế của Render |
+| `RYAN_RENDER_BASE_URL` | `https://<your-render-domain>.onrender.com` | Tùy chọn; worker mặc định dùng `https://ryan-ai-v6q3.onrender.com` |
 | `RYAN_WORKER_TOKEN` | Chuỗi ngẫu nhiên bí mật | Phải khớp với `WORKER_TOKEN_HASH` (SHA-256 hex) trên Render |
 | `RYAN_WORKER_ID` | `kaggle-t4x2-01` | Tùy chọn |
 
