@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: ryan-ai-platform
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ryan-ai-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_KEY_PEPPER
+        generateValue: true
+      - key: WORKER_TOKEN_HASH
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: MODEL_DEFAULT_ID
+        value: qwen3-vl-8b
+
+databases:
+  - name: ryan-ai-db
+    plan: free
+    databaseName: ryan_ai
+    user: ryan_ai_user
