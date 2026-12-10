@@ -30,4 +30,4 @@ COPY --from=frontend-builder /build/frontend/dist /app/frontend/dist
 WORKDIR /app/backend
 EXPOSE 8000
 
-CMD ["/app/backend/start.sh"]
+ENTRYPOINT ["/app/backend/start.sh"]
