@@ -1,6 +1,6 @@
 {
   "id": "devryan12/ryan-ai-qwen3-vl-worker",
-  "title": "Ryan_AI Qwen3-VL-8B Worker",
+  "title": "Ryan AI Qwen3 VL 8B Worker",
   "code_file": "ryan_worker.py",
   "language": "python",
   "kernel_type": "script",
