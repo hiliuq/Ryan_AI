@@ -66,6 +66,19 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
 
 
+def verify_admin_password(
+    password: str,
+    password_hash: str = "",
+    plaintext_password: str = "",
+) -> bool:
+    """Verify an admin password, preferring bcrypt over Render plaintext secret."""
+    if password_hash:
+        return verify_password(password, password_hash)
+    if plaintext_password:
+        return hmac.compare_digest(password, plaintext_password)
+    return False
+
+
 def verify_worker_token(token: str) -> bool:
     settings = get_settings()
     expected_hash = (settings.WORKER_TOKEN_HASH or "").strip().lower()

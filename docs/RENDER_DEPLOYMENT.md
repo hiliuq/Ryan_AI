@@ -30,6 +30,7 @@ print("ADMIN_PASSWORD_HASH (cho Render Env)=", admin_pw_hash)
 4. Trong **Environment** của `ryan-ai-platform`, nhập:
    - `WORKER_TOKEN_HASH`
    - `ADMIN_USERNAME` (mặc định `admin`)
-   - `ADMIN_PASSWORD_HASH`
+   - `ADMIN_PASSWORD_HASH` (bcrypt, được ưu tiên)
+   - hoặc `ADMIN_PASSWORD` (mật khẩu plaintext lưu trực tiếp dưới dạng Render Secret; dùng khi không có shell)
    - `PUBLIC_BASE_URL` = URL Render cấp (ví dụ `https://ryan-ai-platform.onrender.com`)
 5. Kiểm tra `/healthz` trả về `{"status": "ok", "database": "connected"}`.

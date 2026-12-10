@@ -1,6 +1,3 @@
-import hashlib
-import os
-import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import List
@@ -41,6 +38,9 @@ class Settings(BaseSettings):
 
     ADMIN_USERNAME: str = "admin"
     ADMIN_PASSWORD_HASH: str = ""
+    # Render Free can provide this as a secret without requiring a shell.
+    # ADMIN_PASSWORD_HASH remains preferred when both are configured.
+    ADMIN_PASSWORD: str = ""
     BOOTSTRAP_ADMIN_ACCESS_KEY_HASH: str = ""
 
     MODEL_DEFAULT_ID: str = "qwen3-vl-8b"
@@ -63,13 +63,20 @@ class Settings(BaseSettings):
         return _normalize_database_url(str(value or ""))
 
     def model_post_init(self, __context: object) -> None:
-        # Ephemeral random fallback only for local/test runs when env vars are omitted.
-        if not self.SECRET_KEY:
-            self.SECRET_KEY = secrets.token_hex(32)
-        if not self.API_KEY_PEPPER:
-            self.API_KEY_PEPPER = hashlib.sha256(
-                f"pepper:{self.SECRET_KEY}".encode()
-            ).hexdigest()
+        if self.is_production:
+            missing = [
+                name
+                for name, value in (
+                    ("SECRET_KEY", self.SECRET_KEY),
+                    ("API_KEY_PEPPER", self.API_KEY_PEPPER),
+                )
+                if not value.strip()
+            ]
+            if missing:
+                names = ", ".join(missing)
+                raise RuntimeError(
+                    f"Missing required production environment variables: {names}"
+                )
 
     @property
     def cors_origins(self) -> List[str]:

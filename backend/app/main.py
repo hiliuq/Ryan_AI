@@ -28,7 +28,9 @@ async def _bootstrap_admin() -> None:
         )
         admin_user = res.scalar_one_or_none()
         if admin_user is None and (
-            settings.ADMIN_PASSWORD_HASH or settings.BOOTSTRAP_ADMIN_ACCESS_KEY_HASH
+            settings.ADMIN_PASSWORD_HASH
+            or settings.ADMIN_PASSWORD
+            or settings.BOOTSTRAP_ADMIN_ACCESS_KEY_HASH
         ):
             admin_user = User(
                 username=settings.ADMIN_USERNAME,

@@ -2,7 +2,7 @@ services:
   - type: web
     name: ryan-ai-platform
     runtime: docker
-    dockerfilePath: ./backend/Dockerfile
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     plan: free
     healthCheckPath: /healthz/live
@@ -25,6 +25,8 @@ services:
       - key: ADMIN_USERNAME
         value: admin
       - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: ADMIN_PASSWORD
         sync: false
       - key: MODEL_DEFAULT_ID
         value: qwen3-vl-8b

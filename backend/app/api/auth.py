@@ -19,7 +19,7 @@ from app.core.security import (
     hash_access_key,
     is_https_request,
     sign_session_token,
-    verify_password,
+    verify_admin_password,
 )
 from app.database import get_db
 from app.models import AccessKey, AuditLog, User, utcnow
@@ -170,9 +170,12 @@ async def login_admin(
     settings = get_settings()
 
     if (
-        not settings.ADMIN_PASSWORD_HASH
-        or body.username.strip() != settings.ADMIN_USERNAME
-        or not verify_password(body.password, settings.ADMIN_PASSWORD_HASH)
+        body.username.strip() != settings.ADMIN_USERNAME
+        or not verify_admin_password(
+            body.password,
+            settings.ADMIN_PASSWORD_HASH,
+            settings.ADMIN_PASSWORD,
+        )
     ):
         await record_audit_log(
             db,
