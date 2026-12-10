@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { UserProfile } from "../services/api";
 import { Lang, t } from "../services/i18n";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge } from "../components/StatusBadge";
 
 export type NavTab = "chat" | "api" | "settings" | "admin";
 
