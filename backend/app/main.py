@@ -1,5 +1,6 @@
 import asyncio
 import os
+import traceback
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -59,8 +60,18 @@ async def _bootstrap_admin() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    await init_db()
-    await _bootstrap_admin()
+    try:
+        await init_db()
+        await _bootstrap_admin()
+        print("[BOOT] Database initialization complete", flush=True)
+    except Exception as exc:
+        # Keep the HTTP process alive so Render can expose the real DB error
+        # through logs and /healthz instead of reporting only a restart.
+        print(
+            f"[BOOT] Database initialization failed: {type(exc).__name__}: {exc}",
+            flush=True,
+        )
+        traceback.print_exc()
     reaper_task = asyncio.create_task(worker_manager.reap_stale_workers_loop())
     try:
         yield
@@ -189,6 +200,10 @@ def create_app() -> FastAPI:
                 "active_workers": len(worker_manager.snapshot()),
             },
         )
+
+    @app.get("/healthz/live")
+    async def liveness():
+        return {"status": "alive"}
 
     dist_path = Path(settings.FRONTEND_DIST_DIR)
     if dist_path.exists() and (dist_path / "index.html").exists():
