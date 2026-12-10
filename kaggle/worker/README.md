@@ -13,6 +13,6 @@
 
 ```bash
 kaggle kernels push -p kaggle/worker --accelerator NvidiaTeslaT4
-kaggle kernels status devryan12/ryan-ai-qwen3-vl-8b-worker
-kaggle kernels logs devryan12/ryan-ai-qwen3-vl-8b-worker
+kaggle kernels status devryan12/ryan-ai-qwen2-5-vl-3b-worker
+kaggle kernels logs devryan12/ryan-ai-qwen2-5-vl-3b-worker
 ```

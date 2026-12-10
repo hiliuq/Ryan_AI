@@ -21,8 +21,8 @@ Trong Kaggle Notebook -> **Add-ons** -> **Secrets**, tạo các biến bí mật
 
 ```bash
 kaggle kernels push -p kaggle/worker --accelerator NvidiaTeslaT4
-kaggle kernels status devryan12/ryan-ai-qwen3-vl-8b-worker
-kaggle kernels logs devryan12/ryan-ai-qwen3-vl-8b-worker
+kaggle kernels status devryan12/ryan-ai-qwen2-5-vl-3b-worker
+kaggle kernels logs devryan12/ryan-ai-qwen2-5-vl-3b-worker
 ```
 
 ## 4. Khởi động lại khi hết phiên (12h) hoặc hết Quota

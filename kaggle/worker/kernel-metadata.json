@@ -1,5 +1,5 @@
 {
-  "id": "devryan12/ryan-ai-qwen3-vl-8b-worker",
+  "id": "devryan12/ryan-ai-qwen2-5-vl-3b-worker",
   "title": "Ryan_AI Qwen2.5-VL-3B Worker",
   "code_file": "ryan_worker.py",
   "language": "python",

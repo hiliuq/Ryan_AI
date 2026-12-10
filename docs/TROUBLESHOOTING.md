@@ -2,7 +2,7 @@
 
 1. **Lỗi `503 worker_offline`**:
    - Kaggle Notebook chưa chạy hoặc bị dừng sau 12 giờ.
-   - Kiểm tra trạng thái: `kaggle kernels status devryan12/ryan-ai-qwen3-vl-8b-worker`.
+   - Kiểm tra trạng thái: `kaggle kernels status devryan12/ryan-ai-qwen2-5-vl-3b-worker`.
    - Khởi động lại: `kaggle kernels push -p kaggle/worker --accelerator NvidiaTeslaT4`.
 2. **Lỗi `503 model_loading`**:
    - Worker đã kết nối WebSocket nhưng đang tải trọng số `Qwen/Qwen2.5-VL-3B-Instruct` vào 2 GPU T4. Chờ 1–3 phút để trạng thái chuyển sang `READY`.
