@@ -404,6 +404,10 @@ async def run_worker() -> None:
                     json.dumps(
                         {
                             "type": "hello",
+                            # Keep the header authentication, but also include
+                            # the token in the encrypted WSS hello payload as
+                            # a fallback for proxies that strip custom headers.
+                            "worker_token": worker_token,
                             "worker_id": worker_id,
                             "status": current_status,
                             "model": PUBLIC_MODEL_ALIAS,
@@ -539,8 +543,15 @@ async def run_worker() -> None:
                 finally:
                     hb_task.cancel()
 
+        except websockets.exceptions.ConnectionClosed as exc:
+            print(
+                f"[WS] Disconnected (code={exc.code}, reason={exc.reason!r}). "
+                f"Reconnecting in {backoff}s..."
+            )
+            await asyncio.sleep(backoff)
+            backoff = min(60, backoff * 2)
         except Exception as exc:
-            print(f"[WS] Disconnected ({type(exc).__name__}). Reconnecting in {backoff}s...")
+            print(f"[WS] Disconnected ({type(exc).__name__}: {exc}). Reconnecting in {backoff}s...")
             await asyncio.sleep(backoff)
             backoff = min(60, backoff * 2)
 
