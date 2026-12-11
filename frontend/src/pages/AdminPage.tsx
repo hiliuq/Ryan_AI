@@ -294,7 +294,7 @@ export const AdminPage: React.FC<Props> = ({ apiBaseUrl }) => {
             </div>
             <div className="border border-phantom-border bg-phantom-bg p-3">
               <div className="font-mono text-[10px] uppercase text-phantom-muted">MODEL</div>
-              <div className="mt-2 font-mono text-sm text-white">qwen2.5-vl-3b</div>
+              <div className="mt-2 font-mono text-sm text-white">qwen2.5-vl-7b-abliterated</div>
             </div>
           </div>
           {revealedApiKey && (

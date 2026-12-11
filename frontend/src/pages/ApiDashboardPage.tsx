@@ -135,7 +135,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="qwen2.5-vl-3b",
+    model="qwen2.5-vl-7b-abliterated",
     messages=[{"role": "user", "content": "Xin chào Ryan_AI"}]
 )
 print(response.choices[0].message.content)`;
@@ -168,7 +168,7 @@ print(response.choices[0].message.content)`;
             </div>
             <div className="mt-3 flex flex-wrap gap-4 font-mono text-xs text-zinc-400">
               <span>
-                MODEL ID: <strong className="text-white">qwen2.5-vl-3b</strong>
+                MODEL ID: <strong className="text-white">qwen2.5-vl-7b-abliterated</strong>
               </span>
               <span>
                 API STATUS: <strong className="text-emerald-400">ONLINE</strong>
@@ -184,7 +184,7 @@ print(response.choices[0].message.content)`;
               <StatusBadge status={clusterStatus} />
             </div>
             <p className="font-mono text-[11px] text-zinc-500">
-              Tesla T4 x2 • Qwen/Qwen2.5-VL-3B-Instruct
+              Tesla T4 x2 • huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated
             </p>
           </div>
         </div>

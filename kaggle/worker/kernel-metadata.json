@@ -1,9 +1,9 @@
 {
-  "id": "devryan12/ryan-ai-qwen2-5-vl-3b-worker",
-  "title": "Ryan_AI Qwen2.5-VL-3B Worker",
-  "code_file": "ryan_worker.py",
+  "id": "devryan12/ryan-ai-qwen25-vl-7b-abliterated-worker",
+  "title": "Ryan_AI Qwen2.5-VL-7B Abliterated Worker",
+  "code_file": "ryan-ai-qwen25-vl-7b-abliterated.ipynb",
   "language": "python",
-  "kernel_type": "script",
+  "kernel_type": "notebook",
   "is_private": true,
   "enable_gpu": true,
   "enable_tpu": false,

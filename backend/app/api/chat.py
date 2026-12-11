@@ -49,7 +49,12 @@ async def list_models(
                 id="qwen2.5-vl-3b",
                 owned_by="Ryan_AI",
                 capabilities={"vision": True, "streaming": True, "max_context": 8192},
-            )
+            ),
+            ModelCard(
+                id="qwen2.5-vl-7b-abliterated",
+                owned_by="Ryan_AI",
+                capabilities={"vision": True, "streaming": True, "max_context": 8192},
+            ),
         ]
     )
 

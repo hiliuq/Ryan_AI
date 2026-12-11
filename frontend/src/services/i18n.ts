@@ -18,7 +18,7 @@ const dict = {
     baseUrl: "API Base URL",
     createKey: "Tạo API Key mới",
     uploadImage: "Đính kèm ảnh",
-    placeholder: "Nhập nội dung hoặc đính kèm ảnh để Qwen2.5-VL-3B phân tích...",
+  placeholder: "Nhập nội dung hoặc đính kèm ảnh để Qwen2.5-VL-7B phân tích...",
     noWorkerWarning: "Kaggle GPU Worker đang OFFLINE — hệ thống sẽ từ chối suy luận thật.",
   },
   en: {
@@ -38,7 +38,7 @@ const dict = {
     baseUrl: "API Base URL",
     createKey: "Generate API Key",
     uploadImage: "Attach Image",
-    placeholder: "Type a message or attach images for Qwen2.5-VL-3B...",
+  placeholder: "Type a message or attach images for Qwen2.5-VL-7B...",
     noWorkerWarning: "Kaggle GPU Worker is OFFLINE — live inference is unavailable.",
   },
 } as const;

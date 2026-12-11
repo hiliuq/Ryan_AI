@@ -1,5 +1,5 @@
 """
-Ryan_AI — Kaggle GPU Worker for Qwen/Qwen2.5-VL-3B-Instruct (NVIDIA Tesla T4 x2)
+Ryan_AI — Kaggle GPU Worker for Qwen2.5-VL models (NVIDIA Tesla T4 x2)
 
 Outbound-only WebSocket worker:
   Kaggle Notebook  --[WSS + X-Worker-Token]-->  Render Backend (/internal/worker/connect)
@@ -67,7 +67,7 @@ from transformers import (
 )
 
 MODEL_ID = os.getenv("MODEL_HF_ID", "Qwen/Qwen2.5-VL-3B-Instruct")
-PUBLIC_MODEL_ALIAS = "qwen2.5-vl-3b"
+PUBLIC_MODEL_ALIAS = os.getenv("PUBLIC_MODEL_ALIAS", "qwen2.5-vl-3b")
 MAX_MODEL_LEN = int(os.getenv("MAX_MODEL_LEN", "8192"))
 DEFAULT_MAX_NEW_TOKENS = int(os.getenv("MAX_NEW_TOKENS", "2048"))
 HEARTBEAT_INTERVAL = 15
@@ -152,6 +152,33 @@ class Qwen25VLRuntime:
 
         print(f"[MODEL] Loading processor for {MODEL_ID}...")
         self.processor = AutoProcessor.from_pretrained(MODEL_ID)
+
+        force_4bit = os.getenv("LOAD_IN_4BIT", "0").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+        }
+
+        if force_4bit:
+            print(f"[MODEL] Loading {MODEL_ID} in forced 4-bit NF4...")
+            from transformers import BitsAndBytesConfig
+
+            bnb_cfg = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_compute_dtype=torch.float16,
+                bnb_4bit_quant_type="nf4",
+            )
+            self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+                MODEL_ID,
+                quantization_config=bnb_cfg,
+                device_map="auto",
+                max_memory=max_memory,
+                low_cpu_mem_usage=True,
+            )
+            self.quantization_mode = "4bit-nf4"
+            self.model.eval()
+            print(f"[MODEL] Loaded successfully ({self.quantization_mode}).")
+            return
 
         # T4 (sm_75) requires FP16 (never force BF16 on T4)
         try:

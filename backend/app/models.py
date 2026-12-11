@@ -115,7 +115,7 @@ class Conversation(Base):
         String(36), ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
     title: Mapped[str] = mapped_column(String(200), default="Phiên trò chuyện mới")
-    model_id: Mapped[str] = mapped_column(String(64), default="qwen2.5-vl-3b")
+    model_id: Mapped[str] = mapped_column(String(64), default="qwen2.5-vl-7b-abliterated")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow, index=True
@@ -160,7 +160,7 @@ class Worker(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
     worker_id: Mapped[str] = mapped_column(String(128), unique=True, index=True)
     status: Mapped[str] = mapped_column(String(32), default="OFFLINE", index=True)
-    model_id: Mapped[str] = mapped_column(String(64), default="qwen2.5-vl-3b")
+    model_id: Mapped[str] = mapped_column(String(64), default="qwen2.5-vl-7b-abliterated")
     gpu_info: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     gpu_count: Mapped[int] = mapped_column(Integer, default=0)
     runtime_version: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
@@ -193,7 +193,7 @@ class Job(Base):
         String(36), ForeignKey("api_keys.id", ondelete="SET NULL"), nullable=True
     )
     worker_id: Mapped[Optional[str]] = mapped_column(String(128), nullable=True, index=True)
-    model_id: Mapped[str] = mapped_column(String(64), default="qwen2.5-vl-3b")
+    model_id: Mapped[str] = mapped_column(String(64), default="qwen2.5-vl-7b-abliterated")
     status: Mapped[str] = mapped_column(String(24), default="QUEUED", index=True)
     payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     stream: Mapped[bool] = mapped_column(Boolean, default=False)

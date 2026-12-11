@@ -28,7 +28,7 @@ class OpenAIMessage(BaseModel):
 
 
 class ChatCompletionRequest(BaseModel):
-    model: str = "qwen2.5-vl-3b"
+    model: str = "qwen2.5-vl-7b-abliterated"
     messages: List[OpenAIMessage] = Field(min_length=1, max_length=100)
     temperature: Optional[float] = Field(default=0.7, ge=0.0, le=2.0)
     top_p: Optional[float] = Field(default=0.8, gt=0.0, le=1.0)
