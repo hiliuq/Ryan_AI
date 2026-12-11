@@ -534,7 +534,14 @@ async def run_worker() -> None:
                     async for raw in ws:
                         msg = json.loads(raw)
                         mtype = msg.get("type")
-                        if mtype == "execute_job":
+                        if mtype == "welcome":
+                            print(f"[WS] Registered successfully as {msg.get('worker_id', worker_id)}")
+                        elif mtype == "error":
+                            print(
+                                f"[WS] Server rejected connection: "
+                                f"code={msg.get('code')!r}, message={msg.get('message')!r}"
+                            )
+                        elif mtype == "execute_job":
                             asyncio.create_task(handle_job(msg))
                         elif mtype == "cancel_job":
                             ev = cancel_flags.get(str(msg.get("job_id") or ""))
