@@ -91,7 +91,9 @@ export const App: React.FC = () => {
       {activeTab === "settings" && (
         <SettingsPage me={me} onRefreshMe={fetchMe} onLogout={handleLogout} />
       )}
-      {activeTab === "admin" && me.user.role === "admin" && <AdminPage />}
+      {activeTab === "admin" && me.user.role === "admin" && (
+        <AdminPage apiBaseUrl={me.platform.api_base_url} />
+      )}
     </PlatformLayout>
   );
 };

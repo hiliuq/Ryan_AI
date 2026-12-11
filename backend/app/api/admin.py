@@ -5,7 +5,7 @@ from sqlalchemy import case, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.permissions import get_current_admin_user, verify_csrf
-from app.core.security import generate_access_key, get_client_ip
+from app.core.security import generate_access_key, generate_api_key, get_client_ip
 from app.database import get_db
 from app.models import (
     AccessKey,
@@ -19,6 +19,7 @@ from app.models import (
 )
 from app.schemas.platform import (
     AdminCreateAccessKeyRequest,
+    AdminCreateApiKeyRequest,
     AdminCreateUserRequest,
     AdminSettingsUpdateRequest,
     AdminUpdateUserRequest,
@@ -337,6 +338,93 @@ async def admin_list_api_keys(
             }
             for k, uname in res.all()
         ]
+    }
+
+
+@router.post("/api-keys", status_code=status.HTTP_201_CREATED)
+async def admin_create_api_key(
+    body: AdminCreateApiKeyRequest,
+    request: Request,
+    _: None = Depends(verify_csrf),
+    admin: User = Depends(get_current_admin_user),
+    db: AsyncSession = Depends(get_db),
+):
+    user_res = await db.execute(select(User).where(User.id == body.user_id))
+    target = user_res.scalar_one_or_none()
+    if not target:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"code": "not_found", "message": "Không tìm thấy người dùng."},
+        )
+
+    plaintext, prefix, last4, key_hash = generate_api_key()
+    row = ApiKey(
+        user_id=target.id,
+        name=body.name.strip(),
+        key_prefix=prefix,
+        key_last4=last4,
+        key_hash=key_hash,
+        rate_limit_rpm=body.rate_limit_rpm,
+        daily_request_limit=min(body.daily_request_limit, target.daily_request_limit),
+    )
+    db.add(row)
+    await db.commit()
+    await db.refresh(row)
+    await record_audit_log(
+        db,
+        "admin.api_key_created",
+        actor_user_id=admin.id,
+        target_type="api_key",
+        target_id=row.id,
+        ip_address=get_client_ip(request),
+        details={"user_id": target.id, "name": row.name},
+    )
+    return {
+        "id": row.id,
+        "plaintext_key": plaintext,
+        "masked_key": f"ryan-ai-************************{last4}",
+    }
+
+
+@router.post("/api-keys/{key_id}/rotate")
+async def admin_rotate_api_key(
+    key_id: str,
+    request: Request,
+    _: None = Depends(verify_csrf),
+    admin: User = Depends(get_current_admin_user),
+    db: AsyncSession = Depends(get_db),
+):
+    res = await db.execute(select(ApiKey).where(ApiKey.id == key_id))
+    row = res.scalar_one_or_none()
+    if not row:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"code": "not_found", "message": "Không tìm thấy API Key."},
+        )
+    if row.is_revoked:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={"code": "revoked_api_key", "message": "Không thể rotate API Key đã thu hồi."},
+        )
+
+    plaintext, prefix, last4, key_hash = generate_api_key()
+    row.key_prefix = prefix
+    row.key_last4 = last4
+    row.key_hash = key_hash
+    await db.commit()
+    await db.refresh(row)
+    await record_audit_log(
+        db,
+        "admin.api_key_rotated",
+        actor_user_id=admin.id,
+        target_type="api_key",
+        target_id=row.id,
+        ip_address=get_client_ip(request),
+    )
+    return {
+        "id": row.id,
+        "plaintext_key": plaintext,
+        "masked_key": f"ryan-ai-************************{last4}",
     }
 
 

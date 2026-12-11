@@ -72,7 +72,11 @@ interface AdminJob {
   created_at: string;
 }
 
-export const AdminPage: React.FC = () => {
+interface Props {
+  apiBaseUrl: string;
+}
+
+export const AdminPage: React.FC<Props> = ({ apiBaseUrl }) => {
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [accessKeys, setAccessKeys] = useState<AdminAccessKey[]>([]);
@@ -86,7 +90,14 @@ export const AdminPage: React.FC = () => {
   const [akLabel, setAkLabel] = useState("Standard Access");
   const [akDays, setAkDays] = useState(30);
   const [revealedAk, setRevealedAk] = useState<string | null>(null);
+  const [revealedApiKey, setRevealedApiKey] = useState<string | null>(null);
+  const [apiKeyName, setApiKeyName] = useState("OpenAI Client");
+  const [apiKeyRpm, setApiKeyRpm] = useState(30);
+  const [apiKeyDailyLimit, setApiKeyDailyLimit] = useState(500);
+  const [apiCopied, setApiCopied] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const effectiveBaseUrl = apiBaseUrl || `${window.location.origin}/v1`;
 
   const loadAll = async () => {
     const [ov, us, ak, apik, jb, st] = await Promise.all([
@@ -144,6 +155,37 @@ export const AdminPage: React.FC = () => {
     );
     setRevealedAk(res.plaintext_access_key);
     await loadAll();
+  };
+
+  const handleCreateApiKey = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedUserId || !apiKeyName.trim()) return;
+    const res = await apiFetch<{ plaintext_key: string }>("/api/admin/api-keys", {
+      method: "POST",
+      body: JSON.stringify({
+        user_id: selectedUserId,
+        name: apiKeyName.trim(),
+        rate_limit_rpm: apiKeyRpm,
+        daily_request_limit: apiKeyDailyLimit,
+      }),
+    });
+    setRevealedApiKey(res.plaintext_key);
+    await loadAll();
+  };
+
+  const handleRotateApiKey = async (id: string) => {
+    const res = await apiFetch<{ plaintext_key: string }>(
+      `/api/admin/api-keys/${id}/rotate`,
+      { method: "POST" }
+    );
+    setRevealedApiKey(res.plaintext_key);
+    await loadAll();
+  };
+
+  const copyApiValue = async (value: string) => {
+    await navigator.clipboard.writeText(value);
+    setApiCopied(true);
+    setTimeout(() => setApiCopied(false), 1500);
   };
 
   const toggleSuspend = async (u: AdminUser) => {
@@ -223,6 +265,79 @@ export const AdminPage: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* OpenAI-compatible integration */}
+        <div className="border border-phantom-border bg-phantom-surface p-4 phantom-chamfer-sm">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-white">
+                OPENAI API INTEGRATION
+              </h2>
+              <p className="mt-1 font-mono text-[11px] text-phantom-muted">
+                Dùng với OpenAI SDK và các ứng dụng tương thích OpenAI.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => copyApiValue(effectiveBaseUrl)}
+              className="inline-flex items-center gap-1 border border-phantom-border px-2.5 py-1.5 font-mono text-xs text-zinc-200 hover:text-white"
+            >
+              {apiCopied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+              {apiCopied ? "COPIED" : "COPY BASE URL"}
+            </button>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="border border-phantom-border bg-phantom-bg p-3 md:col-span-2">
+              <div className="font-mono text-[10px] uppercase text-phantom-muted">BASE URL</div>
+              <div className="mt-2 break-all font-mono text-sm text-white">{effectiveBaseUrl}</div>
+            </div>
+            <div className="border border-phantom-border bg-phantom-bg p-3">
+              <div className="font-mono text-[10px] uppercase text-phantom-muted">MODEL</div>
+              <div className="mt-2 font-mono text-sm text-white">qwen2.5-vl-3b</div>
+            </div>
+          </div>
+          {revealedApiKey && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-emerald-500/40 bg-emerald-500/10 p-3">
+              <div className="min-w-0">
+                <div className="font-mono text-[10px] font-semibold uppercase text-emerald-300">
+                  API KEY — COPY NGAY, CHỈ HIỂN THỊ LẦN NÀY
+                </div>
+                <div className="mt-1 break-all font-mono text-sm text-white">{revealedApiKey}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyApiValue(revealedApiKey)}
+                className="inline-flex items-center gap-1 border border-emerald-400/50 bg-emerald-500/20 px-3 py-1.5 font-mono text-xs text-emerald-200"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                {apiCopied ? "COPIED" : "COPY API KEY"}
+              </button>
+            </div>
+          )}
+          <form onSubmit={handleCreateApiKey} className="mt-4 flex flex-wrap items-end gap-3 border-t border-phantom-border pt-4">
+            <div className="min-w-[180px] flex-1">
+              <label className="mb-1 block font-mono text-[10px] uppercase text-phantom-muted">USER</label>
+              <select value={selectedUserId} onChange={(e) => setSelectedUserId(e.target.value)} className="w-full border border-phantom-border bg-phantom-bg px-2 py-2 font-mono text-xs text-white">
+                {users.map((u) => <option key={u.id} value={u.id}>{u.username}</option>)}
+              </select>
+            </div>
+            <div className="min-w-[180px] flex-1">
+              <label className="mb-1 block font-mono text-[10px] uppercase text-phantom-muted">KEY NAME</label>
+              <input value={apiKeyName} onChange={(e) => setApiKeyName(e.target.value)} className="w-full border border-phantom-border bg-phantom-bg px-3 py-2 font-mono text-xs text-white" />
+            </div>
+            <div className="w-28">
+              <label className="mb-1 block font-mono text-[10px] uppercase text-phantom-muted">RPM</label>
+              <input type="number" min={1} max={300} value={apiKeyRpm} onChange={(e) => setApiKeyRpm(Number(e.target.value))} className="w-full border border-phantom-border bg-phantom-bg px-3 py-2 font-mono text-xs text-white" />
+            </div>
+            <div className="w-32">
+              <label className="mb-1 block font-mono text-[10px] uppercase text-phantom-muted">DAILY LIMIT</label>
+              <input type="number" min={1} max={50000} value={apiKeyDailyLimit} onChange={(e) => setApiKeyDailyLimit(Number(e.target.value))} className="w-full border border-phantom-border bg-phantom-bg px-3 py-2 font-mono text-xs text-white" />
+            </div>
+            <button type="submit" className="inline-flex items-center gap-1.5 border border-zinc-300 bg-zinc-100 px-4 py-2 font-mono text-xs font-semibold uppercase text-black hover:bg-white">
+              <Plus className="h-3.5 w-3.5" /> GENERATE API KEY
+            </button>
+          </form>
         </div>
 
         {/* GPU Workers */}
@@ -471,18 +586,21 @@ export const AdminPage: React.FC = () => {
                   {k.is_revoked ? (
                     <StatusBadge status="REVOKED" />
                   ) : (
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        await apiFetch(`/api/admin/api-keys/${k.id}/revoke`, {
-                          method: "POST",
-                        });
-                        await loadAll();
-                      }}
-                      className="border border-red-500/40 px-2 py-1 text-[11px] text-red-400"
-                    >
-                      Revoke
-                    </button>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => handleRotateApiKey(k.id)} className="inline-flex items-center gap-1 border border-phantom-border px-2 py-1 text-[11px] text-zinc-300 hover:text-white">
+                        <RefreshCw className="h-3 w-3" /> Rotate
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await apiFetch(`/api/admin/api-keys/${k.id}/revoke`, { method: "POST" });
+                          await loadAll();
+                        }}
+                        className="border border-red-500/40 px-2 py-1 text-[11px] text-red-400"
+                      >
+                        Revoke
+                      </button>
+                    </div>
                   )}
                 </div>
               ))}

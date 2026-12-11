@@ -70,6 +70,13 @@ class AdminCreateAccessKeyRequest(BaseModel):
     expires_in_days: Optional[int] = Field(default=None, ge=1, le=3650)
 
 
+class AdminCreateApiKeyRequest(BaseModel):
+    user_id: str
+    name: str = Field(min_length=1, max_length=120)
+    rate_limit_rpm: int = Field(default=30, ge=1, le=300)
+    daily_request_limit: int = Field(default=500, ge=1, le=50000)
+
+
 class AdminSettingsUpdateRequest(BaseModel):
     maintenance_mode: Optional[bool] = None
     default_daily_request_limit: Optional[int] = Field(default=None, ge=1, le=100000)
