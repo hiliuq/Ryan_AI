@@ -19,10 +19,9 @@ Mở notebook `ryan-ai-qwen25-vl-7b-abliterated.ipynb` trên Kaggle. Notebook m�
 - `MAX_MODEL_LEN=4096` để giảm áp lực VRAM
 - Fallback quantization 4-bit NF4 có sẵn trong worker
 
-Kaggle Secrets bổ sung:
-
-- `GITHUB_TOKEN`: token có quyền đọc repository private
-- `RYAN_GITHUB_REPO`: dạng `owner/repository`
+Repository đã public nên notebook clone trực tiếp bằng HTTPS; không cần
+`GITHUB_TOKEN` hoặc secret repository. Chỉ cần giữ `RYAN_WORKER_TOKEN` trong
+Kaggle Secrets.
 
 Trước khi chạy notebook 7B, dừng notebook worker 3B cũ để tránh hai worker dùng chung dịch vụ.
 
