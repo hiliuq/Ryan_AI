@@ -1,6 +1,6 @@
 {
   "id": "devryan12/ryan-ai-qwen25-vl-7b-abliterated-worker",
-  "title": "Ryan_AI Qwen2.5-VL-7B Abliterated Worker",
+  "title": "ryan-ai-qwen25-vl-7b-abliterated-worker",
   "code_file": "ryan-ai-qwen25-vl-7b-abliterated.ipynb",
   "language": "python",
   "kernel_type": "notebook",
